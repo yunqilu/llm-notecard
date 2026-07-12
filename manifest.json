@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Claude 划词解释卡片",
+  "version": "0.2.0",
+  "description": "在 claude.ai 对话中选中文字,并发调用 Anthropic API 获取简明解释,鼠标悬停显示卡片,不打断主对话。",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://api.anthropic.com/*"
+  ],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "options.html",
+    "default_title": "划词解释 - 设置"
+  },
+  "options_page": "options.html"
+}
