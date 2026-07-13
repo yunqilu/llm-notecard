@@ -1,0 +1,396 @@
+.cte-highlight {
+  position: absolute;
+  z-index: 2147483000;
+  border-bottom: 2px dotted #d97757;
+  background: rgba(217, 119, 87, 0.08);
+  cursor: help;
+  pointer-events: auto;
+}
+
+.cte-highlight:hover {
+  background: rgba(217, 119, 87, 0.18);
+}
+
+.cte-highlight.cte-pulse {
+  animation: cte-pulse-anim 1.2s ease-out;
+}
+
+@keyframes cte-pulse-anim {
+  0% {
+    background: rgba(217, 119, 87, 0.55);
+  }
+  100% {
+    background: rgba(217, 119, 87, 0.08);
+  }
+}
+
+/* ---------- floating card ---------- */
+
+.cte-card {
+  position: absolute;
+  z-index: 2147483001;
+  display: none;
+  max-width: 380px;
+  min-width: 220px;
+  background: #fff;
+  border: 1px solid #e5e0da;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  padding: 10px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #2b2b2b;
+}
+
+.cte-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #f0ece5;
+}
+
+.cte-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cte-term {
+  font-weight: 600;
+  color: #d97757;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cte-badge {
+  flex-shrink: 0;
+  font-size: 10px;
+  color: #8a8a8a;
+  background: #f5f2ee;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.cte-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: #8a8a8a;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.cte-copy:hover {
+  color: #d97757;
+  background: #f5f2ee;
+}
+
+.cte-copy.cte-copied {
+  color: #3a9a4a;
+}
+
+.cte-loading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8a8a8a;
+}
+
+.cte-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #e5e0da;
+  border-top-color: #d97757;
+  border-radius: 50%;
+  display: inline-block;
+  animation: cte-spin 0.7s linear infinite;
+}
+
+@keyframes cte-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cte-error {
+  color: #b3261e;
+}
+
+.cte-body {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+/* ---------- follow-up thread inside the card ---------- */
+
+.cte-thread {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #e5e0da;
+}
+
+.cte-thread-q {
+  margin: 6px 0 4px;
+  padding: 4px 8px;
+  background: #f5f2ee;
+  border-radius: 8px 8px 8px 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5a4a3a;
+}
+
+.cte-thread-a {
+  margin: 0 0 6px 8px;
+  font-size: 12.5px;
+}
+
+.cte-ask {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.cte-ask-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-family: inherit;
+  color: #2b2b2b;
+  background: #faf8f5;
+  border: 1px solid #e5e0da;
+  border-radius: 14px;
+  outline: none;
+}
+
+.cte-ask-input:focus {
+  border-color: #d97757;
+}
+
+.cte-ask-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: #d97757;
+  background: #f5f2ee;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.cte-ask-send:hover {
+  background: #efe5dd;
+}
+
+.cte-card-hint {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid #f0ece5;
+  font-size: 10px;
+  color: #b8b2a8;
+  text-align: right;
+  user-select: none;
+}
+
+/* ---------- rendered markdown inside the card ---------- */
+
+.cte-body .cte-p {
+  margin: 0 0 6px;
+}
+.cte-body .cte-p:last-child {
+  margin-bottom: 0;
+}
+
+.cte-body .cte-h {
+  margin: 8px 0 4px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.cte-body h3.cte-h {
+  font-size: 14px;
+}
+.cte-body h4.cte-h {
+  font-size: 13.5px;
+}
+.cte-body h5.cte-h,
+.cte-body h6.cte-h {
+  font-size: 13px;
+  color: #5a5a5a;
+}
+.cte-body .cte-h:first-child {
+  margin-top: 0;
+}
+
+.cte-body .cte-ul,
+.cte-body .cte-ol {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+}
+.cte-body .cte-ul li,
+.cte-body .cte-ol li {
+  margin-bottom: 2px;
+}
+
+.cte-body .cte-quote {
+  margin: 4px 0 8px;
+  padding: 2px 10px;
+  border-left: 3px solid #e5c8bb;
+  color: #5a5a5a;
+}
+
+.cte-body .cte-pre {
+  margin: 4px 0 8px;
+  background: #f5f2ee;
+  border-radius: 6px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  font-size: 12px;
+}
+
+.cte-body code {
+  background: #f5f2ee;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 12px;
+}
+.cte-body .cte-pre code {
+  background: none;
+  padding: 0;
+}
+
+.cte-body .cte-hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 8px 0;
+}
+
+.cte-body a {
+  color: #d97757;
+}
+
+.cte-body .cte-table-wrap {
+  overflow-x: auto;
+  margin: 4px 0 8px;
+}
+
+.cte-body .cte-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12.5px;
+}
+
+.cte-body .cte-table th,
+.cte-body .cte-table td {
+  border: 1px solid #ece6dd;
+  padding: 4px 8px;
+  text-align: left;
+}
+
+.cte-body .cte-table th {
+  background: #f5f2ee;
+  font-weight: 600;
+}
+
+/* ---------- right-hand sidebar stack ---------- */
+
+.cte-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100vh;
+  z-index: 2147483002;
+  pointer-events: none;
+}
+
+.cte-tab {
+  position: absolute;
+  right: 0;
+  width: 118px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 10px;
+  box-sizing: border-box;
+  background: #d97757;
+  border-radius: 13px 0 0 13px;
+  box-shadow: -1px 2px 6px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.88;
+  transition: width 0.15s ease, opacity 0.15s ease;
+}
+
+.cte-tab.cte-tab-error {
+  background: #b3261e;
+}
+
+.cte-tab:hover {
+  width: 136px;
+  opacity: 1;
+}
+
+.cte-tab-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.cte-tab-preview {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  transform: translate(12px, -50%);
+  width: 260px;
+  max-width: 60vw;
+  background: #fff;
+  border: 1px solid #e5e0da;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  padding: 8px 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #2b2b2b;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.cte-tab:hover .cte-tab-preview {
+  transform: translate(0, -50%);
+  opacity: 1;
+  visibility: visible;
+}
+
+.cte-tab-term {
+  font-weight: 600;
+  color: #d97757;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cte-tab-snippet {
+  color: #5a5a5a;
+}
